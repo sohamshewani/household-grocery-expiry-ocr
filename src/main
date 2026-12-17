@@ -1,0 +1,25 @@
+import ocr
+import expiry_engine
+import forecasting
+import database
+
+from config import CONFIG
+
+def run_ocr():
+    return ocr.run()
+
+def run_expiry_engine():
+    return expiry_engine.run()
+
+def run_forecasting():
+    return forecasting.run()
+
+def run_database():
+    return database.run()
+
+def run_all():
+    ocr_output = run_ocr()
+    expiry_engine_output = run_expiry_engine()
+    forecasting_output = run_forecasting()
+    database_output = run_database()
+    return database_output

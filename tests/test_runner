@@ -1,0 +1,26 @@
+import unittest
+from unittest.mock import patch
+from main import run_ocr, run_expiry_engine, run_forecasting, run_database
+
+class TestRunner(unittest.TestCase):
+
+    @patch('main.run_ocr')
+    @patch('main.run_expiry_engine')
+    @patch('main.run_forecasting')
+    @patch('main.run_database')
+    def test_run_all(self, mock_run_database, mock_run_forecasting, mock_run_expiry_engine, mock_run_ocr):
+        mock_run_ocr.return_value = 'Test OCR Output'
+        mock_run_expiry_engine.return_value = 'Test Expiry Engine Output'
+        mock_run_forecasting.return_value = 'Test Forecasting Output'
+        mock_run_database.return_value = 'Test Database Output'
+
+        result = run_all()
+
+        self.assertEqual(result, 'Test Database Output')
+        mock_run_ocr.assert_called_once()
+        mock_run_expiry_engine.assert_called_once()
+        mock_run_forecasting.assert_called_once()
+        mock_run_database.assert_called_once()
+
+if __name__ == '__main__':
+    unittest.main()
